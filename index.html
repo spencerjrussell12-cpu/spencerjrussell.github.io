@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spencer Russell — Data Scientist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111113;
+    --panel: #16161a;
+    --border: #2a2a30;
+    --accent: #00e5a0;
+    --accent2: #ff6b35;
+    --accent3: #5b8cff;
+    --accent4: #c084fc;
+    --text: #e8e8ec;
+    --muted: #6b6b78;
+    --mono: 'DM Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 80px; position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridDrift 24s linear infinite;
+  }
+  @keyframes gridDrift { from { transform: translate(0,0); } to { transform: translate(48px,48px); } }
+  .hero-glow {
+    position: absolute; width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    top: -250px; right: -150px; pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,140,255,0.05) 0%, transparent 70%);
+    bottom: -100px; left: -100px; pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+
+  .hero-name {
+    font-family: var(--display); font-size: clamp(52px, 8vw, 108px);
+    font-weight: 800; line-height: 0.92; letter-spacing: -0.03em;
+    margin-bottom: 28px; animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-desc {
+    max-width: 660px; font-size: 17px; font-weight: 300; color: #a0a0aa;
+    line-height: 1.75; margin-bottom: 36px; animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 44px; animation: fadeUp 0.8s 0.3s ease both; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; padding: 5px 13px;
+    border: 1px solid var(--border); border-radius: 2px; color: var(--muted);
+    letter-spacing: 0.05em; transition: all 0.2s;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,160,0.05); }
+  .tag.hot { border-color: var(--accent); color: var(--accent); background: rgba(0,229,160,0.08); }
+
+  .hero-cta { display: flex; gap: 14px; animation: fadeUp 0.8s 0.4s ease both; }
+  .btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 13px 26px; border-radius: 2px;
+    text-decoration: none; cursor: pointer; border: none; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: var(--black); font-weight: 500; }
+  .btn-primary:hover { background: #00ffb2; transform: translateY(-1px); box-shadow: 0 8px 32px rgba(0,229,160,0.3); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--text); transform: translateY(-1px); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* METRICS */
+  .metrics-bar {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 2px solid var(--accent); padding: 36px 48px;
+    display: grid; grid-template-columns: repeat(6, 1fr);
+  }
+  .metric { padding: 0 20px; border-right: 1px solid var(--border); }
+  .metric:first-child { padding-left: 0; }
+  .metric:last-child { border-right: none; }
+  .metric-val { font-family: var(--display); font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 5px; }
+  .metric-val.c2 { color: var(--accent2); }
+  .metric-val.c3 { color: var(--accent3); }
+  .metric-val.c4 { color: var(--accent4); }
+  .metric-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+
+  /* SECTIONS */
+  section { padding: 90px 48px; max-width: 1300px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 40px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-intro { color: #909099; font-size: 15px; line-height: 1.75; max-width: 720px; margin-bottom: 44px; margin-top: -20px; }
+
+  /* CARDS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-bottom: 2px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 36px; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.35s; transform-origin: left;
+  }
+  .card:hover::before { transform: scaleX(1); }
+  .card:hover { background: #191920; transform: translateY(-2px); }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.c2::before { background: var(--accent2); }
+  .card.c3::before { background: var(--accent3); }
+  .card.c4::before { background: var(--accent4); }
+
+  .card-type {
+    font-family: var(--mono); font-size: 10px; color: var(--accent);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .card-type.c2 { color: var(--accent2); }
+  .card-type.c3 { color: var(--accent3); }
+  .card-type.c4 { color: var(--accent4); }
+
+  .card-title { font-family: var(--display); font-size: 20px; font-weight: 700; margin-bottom: 12px; line-height: 1.15; }
+  .card-title.lg { font-size: 24px; }
+  .card-title.xl { font-size: 28px; }
+
+  .card-desc { color: #909099; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+  .pill {
+    font-family: var(--mono); font-size: 10px; padding: 4px 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 2px; color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  .outcomes { border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 14px; }
+  .out2 { grid-template-columns: repeat(2,1fr); }
+  .out3 { grid-template-columns: repeat(3,1fr); }
+  .out4 { grid-template-columns: repeat(4,1fr); }
+  .out-num { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--accent); }
+  .out-num.c2 { color: var(--accent2); }
+  .out-num.c3 { color: var(--accent3); }
+  .out-num.c4 { color: var(--accent4); }
+  .out-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; line-height: 1.4; }
+
+  .quote {
+    border-left: 2px solid var(--accent); padding: 14px 18px;
+    margin: 14px 0 18px; background: rgba(0,229,160,0.04);
+  }
+  .quote.c2 { border-color: var(--accent2); background: rgba(255,107,53,0.04); }
+  .quote.c3 { border-color: var(--accent3); background: rgba(91,140,255,0.04); }
+  .quote.c4 { border-color: var(--accent4); background: rgba(192,132,252,0.04); }
+  .quote p { font-size: 13px; color: #b8b8c4; font-style: italic; line-height: 1.7; }
+
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 10px;
+    padding: 4px 10px; border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .badge.win { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3); color: var(--accent); }
+  .badge.insight { background: rgba(255,107,53,0.1); border: 1px solid rgba(255,107,53,0.3); color: var(--accent2); }
+  .badge.planned { background: rgba(91,140,255,0.1); border: 1px solid rgba(91,140,255,0.3); color: var(--accent3); }
+  .badge.built { background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.3); color: var(--accent4); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: start; }
+
+  .code-block {
+    background: var(--off-black); border: 1px solid var(--border); border-radius: 4px;
+    padding: 20px; font-family: var(--mono); font-size: 12px; color: #606068; line-height: 1.9;
+  }
+  .cl { display: block; }
+  .kw { color: #5b8cff; }
+  .fn { color: #00e5a0; }
+  .st { color: #ff9d4d; }
+  .cm { color: #3a3a48; }
+  .nu { color: #ff6b35; }
+  .pu { color: var(--accent4); }
+
+  /* DASHBOARD SHOWCASE */
+  .dash-showcase {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 2px solid var(--accent3); padding: 0; overflow: hidden;
+  }
+
+  .dash-header {
+    padding: 32px 40px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+
+  .dash-header-left { flex: 1; }
+  .dash-title { font-family: var(--display); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .dash-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  .dash-stats {
+    display: flex; gap: 32px;
+  }
+  .dash-stat-val { font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--accent3); line-height: 1; }
+  .dash-stat-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
+
+  .dash-tabs {
+    display: flex; border-bottom: 1px solid var(--border); overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dash-tabs::-webkit-scrollbar { display: none; }
+
+  .dash-tab {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    padding: 14px 24px; border-right: 1px solid var(--border);
+    letter-spacing: 0.06em; white-space: nowrap; cursor: pointer;
+    transition: all 0.2s; border-bottom: 2px solid transparent; flex-shrink: 0;
+  }
+  .dash-tab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+  .dash-tab.active { color: var(--accent3); border-bottom-color: var(--accent3); background: rgba(91,140,255,0.05); }
+
+  .dash-content { padding: 32px 40px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .tab-desc { color: #909099; font-size: 14px; line-height: 1.7; margin-bottom: 24px; max-width: 680px; }
+
+  .dash-screenshot-placeholder {
+    background: var(--off-black); border: 1px solid var(--border); border-radius: 4px;
+    height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; margin-bottom: 24px;
+  }
+  .placeholder-icon { font-size: 28px; opacity: 0.3; }
+  .placeholder-text { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+  .tab-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+  .tab-metric {
+    background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+    padding: 18px 20px;
+  }
+  .tab-metric-val { font-family: var(--display); font-size: 22px; font-weight: 700; color: var(--accent3); }
+  .tab-metric-label { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: 0.04em; }
+
+  /* ARCH VIZ */
+  .arch-viz {
+    background: var(--off-black); border: 1px solid var(--border); border-radius: 4px;
+    padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .arch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .arch-box {
+    font-family: var(--mono); font-size: 11px; padding: 8px 14px;
+    border-radius: 2px; letter-spacing: 0.06em; white-space: nowrap;
+  }
+  .arch-box.src { background: rgba(91,140,255,0.14); border: 1px solid rgba(91,140,255,0.28); color: #5b8cff; }
+  .arch-box.bridge { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.28); color: var(--accent2); }
+  .arch-box.dest { background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.28); color: var(--accent); }
+  .arch-box.dim { background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.28); color: var(--accent4); }
+  .arch-arrow { color: var(--muted); font-size: 14px; flex-shrink: 0; }
+  .arch-label { font-family: var(--mono); font-size: 10px; color: #3a3a48; padding-left: 4px; margin-top: 4px; }
+
+  /* CLIENT GRID */
+  .client-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; }
+  .client-cell {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 20px 16px; text-align: center; transition: all 0.2s;
+  }
+  .client-cell:hover { background: #1a1a20; border-color: var(--accent3); }
+  .client-name { font-family: var(--display); font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+  .client-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.04em; line-height: 1.4; }
+  .client-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); margin: 0 auto 10px; }
+
+  /* PRODUCTION OPTIMIZER */
+  .optimizer-flow {
+    display: grid; grid-template-columns: repeat(5,1fr); gap: 0; align-items: center;
+    background: var(--off-black); border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .flow-step {
+    padding: 24px 16px; text-align: center; border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .flow-step:last-child { border-right: none; }
+  .flow-step-num { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.08em; }
+  .flow-step-title { font-family: var(--display); font-size: 13px; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+  .flow-step-desc { font-family: var(--mono); font-size: 10px; color: var(--muted); line-height: 1.5; }
+  .flow-step.highlight { background: rgba(0,229,160,0.05); }
+  .flow-step.highlight .flow-step-title { color: var(--accent); }
+
+  /* EXPERIMENTS */
+  .exp-card {
+    background: var(--panel); border: 1px solid var(--border); padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; margin-bottom: 2px;
+  }
+  .exp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .exp-label { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 72px; text-align: right; flex-shrink: 0; }
+  .exp-bar-outer {
+    flex: 1; height: 30px; background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .exp-bar-inner {
+    height: 100%; display: flex; align-items: center; padding-left: 10px;
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .exp-bar-inner.ctrl { background: rgba(91,140,255,0.2); border-right: 2px solid #5b8cff; }
+  .exp-bar-inner.var { background: rgba(0,229,160,0.18); border-right: 2px solid var(--accent); }
+  .exp-bar-inner.neutral { background: rgba(255,107,53,0.18); border-right: 2px solid var(--accent2); }
+  .exp-val { font-family: var(--mono); font-size: 11px; color: var(--text); white-space: nowrap; }
+  .exp-stat { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--accent); display: flex; gap: 20px; flex-wrap: wrap; }
+  .exp-meta { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .exp-meta div { margin-bottom: 5px; }
+  .exp-meta span { color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .skill-group { background: var(--panel); border: 1px solid var(--border); padding: 32px; }
+  .skill-group-title { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px; }
+  .skill-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+  .skill-name { font-size: 13px; color: var(--text); }
+  .skill-bar-wrap { width: 100px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-bar { height: 100%; background: var(--accent); border-radius: 2px; animation: barGrow 1.2s ease both; transform-origin: left; }
+  .skill-bar.c2 { background: var(--accent2); }
+  .skill-bar.c3 { background: var(--accent3); }
+  .skill-bar.c4 { background: var(--accent4); }
+  @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 2px solid var(--accent); padding: 80px 48px; text-align: center;
+  }
+  .contact-title { font-family: var(--display); font-size: clamp(36px, 5vw, 64px); font-weight: 800; line-height: 1; margin-bottom: 20px; }
+  .contact-sub { color: var(--muted); font-size: 16px; margin-bottom: 40px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .contact-link {
+    font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border: 1px solid var(--border); transition: all 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,160,0.05); }
+
+  footer {
+    padding: 22px 48px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer span { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  .full-divider { border: none; border-top: 1px solid var(--border); margin: 0 48px; }
+
+  @media (max-width: 960px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 14px; }
+    .hero { padding: 0 20px 60px; }
+    section { padding: 60px 20px; }
+    .metrics-bar { grid-template-columns: repeat(3,1fr); padding: 24px 20px; }
+    .metric { padding: 10px; border-right: none; border-bottom: 1px solid var(--border); }
+    .grid-2, .grid-3, .split, .split3 { grid-template-columns: 1fr; }
+    .card.span2, .card.span3 { grid-column: span 1; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .exp-card { grid-template-columns: 1fr; }
+    .client-grid { grid-template-columns: repeat(2,1fr); }
+    .optimizer-flow { grid-template-columns: 1fr; }
+    .tab-metrics { grid-template-columns: repeat(2,1fr); }
+    .contact-section { padding: 60px 20px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+    .dash-tabs { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">SR // DATA · BI · ANALYTICS</span>
+  <ul class="nav-links">
+    <li><a href="#snp">S&P Analytics</a></li>
+    <li><a href="#dashboards">Dashboards</a></li>
+    <li><a href="#engineering">Engineering</a></li>
+    <li><a href="#experiments">A/B Tests</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-eyebrow">Open to Data Scientist roles — Sports · Product · Analytics</div>
+  <h1 class="hero-name">Spencer<br><span class="accent">Russell.</span></h1>
+  <p class="hero-desc">
+    I build data systems that drive real decisions — not just dashboards people ignore. I've built full commercial analytics platforms for 10 enterprise clients across hospitality, sports, CPG, financial services, and healthcare — including Hilton, Fanatics, Under Armour, Pepsi, and MedStar Health. I've unified four-system data stacks, automated thousands of production operations, run A/B tests that moved revenue, and shipped a live AI-powered sports analytics product I use every single day.
+  </p>
+  <div class="hero-tags">
+    <span class="tag hot">SQL · Python</span>
+    <span class="tag hot">Power BI · DAX</span>
+    <span class="tag hot">A/B Testing</span>
+    <span class="tag hot">10 Enterprise Clients</span>
+    <span class="tag">Data Engineering</span>
+    <span class="tag">NetSuite · Shopify</span>
+    <span class="tag">Production Optimization</span>
+    <span class="tag">Customer Segmentation</span>
+    <span class="tag">Sports Analytics</span>
+    <span class="tag">Excel VBA</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#snp" class="btn btn-primary">View Work</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="metrics-bar">
+  <div class="metric">
+    <div class="metric-val">12</div>
+    <div class="metric-label">Power BI dashboards in production</div>
+  </div>
+  <div class="metric">
+    <div class="metric-val c3">10</div>
+    <div class="metric-label">Enterprise clients instrumented</div>
+  </div>
+  <div class="metric">
+    <div class="metric-val c2">20%+</div>
+    <div class="metric-label">Sales lift, A/B test result</div>
+  </div>
+  <div class="metric">
+    <div class="metric-val c4">$9.6M</div>
+    <div class="metric-label">Revenue tracked in live dashboards</div>
+  </div>
+  <div class="metric">
+    <div class="metric-val">4+</div>
+    <div class="metric-label">Systems unified (ERP, ecomm, WMS)</div>
+  </div>
+  <div class="metric">
+    <div class="metric-val c3">Daily</div>
+    <div class="metric-label">S&P Analytics active usage</div>
+  </div>
+</div>
+
+<hr class="full-divider">
+
+<!-- S&P ANALYTICS — LEAD SECTION -->
+<section id="snp">
+  <div class="section-label">S&P Analytics — Featured Project</div>
+  <p class="section-intro">A fully original, end-to-end data product I built from scratch and deploy myself. Live sports analytics for a competitive 12-team MLB fantasy league — used every single day in-season. This project demonstrates the full stack: pipeline engineering, API integrations, data modeling, AI-powered insights, and a deployed cloud product with real users.</p>
+
+  <div class="card span3 c4" style="margin-bottom:2px;">
+    <div class="card-type c4" style="margin-bottom:16px;">↗ Live Product · snp-analytics.streamlit.app · Used Daily In-Season</div>
+    <div class="split">
+      <div>
+        <div class="card-title xl" style="margin-bottom:14px;">S&P Analytics</div>
+        <p style="color:#a0a0aa; font-size:16px; font-weight:300; line-height:1.75; margin-bottom:20px;">AI-powered MLB fantasy baseball dashboard. Aggregates live player stats, Yahoo Fantasy league data, waiver wire signals, trade values, and opponent scouting into a single real-time decision engine. Built entirely by me — architecture, pipelines, UI, and AI layer.</p>
+        <div class="quote c4">
+          <p>"I use this every single day during the season. It drives every roster decision — waiver adds, trades, opponent scouting. The AI insights have meaningfully changed how I manage the team, and the waiver urgency scoring surfaces moves I would have missed entirely."</p>
+        </div>
+        <div class="stack">
+          <span class="pill">Python</span>
+          <span class="pill">Streamlit</span>
+          <span class="pill">Google Sheets API</span>
+          <span class="pill">Yahoo Fantasy API</span>
+          <span class="pill">MLB Stats API</span>
+          <span class="pill">pybaseball</span>
+          <span class="pill">Anthropic Claude API</span>
+          <span class="pill">GCP / Streamlit Cloud</span>
+          <span class="pill">OAuth 2.0</span>
+        </div>
+        <div class="outcomes out4">
+          <div><div class="out-num c4">5</div><div class="out-label">Dashboard tabs shipped</div></div>
+          <div><div class="out-num c4">Daily</div><div class="out-label">Active in-season usage</div></div>
+          <div><div class="out-num c4">12</div><div class="out-label">Team league (live data)</div></div>
+          <div><div class="out-num c4">Cloud</div><div class="out-label">Deployed · Multi-user</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:0.1em; margin-bottom:14px;">DASHBOARD TABS</div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:24px;">
+          <div style="background:rgba(192,132,252,0.06); border:1px solid rgba(192,132,252,0.2); border-radius:2px; padding:12px 16px;">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--accent4); margin-bottom:3px;">01 — Scoreboard</div>
+            <div style="font-size:12px; color:#909099;">Live H2H category matchup view · Weekly standings</div>
+          </div>
+          <div style="background:rgba(192,132,252,0.06); border:1px solid rgba(192,132,252,0.2); border-radius:2px; padding:12px 16px;">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--accent4); margin-bottom:3px;">02 — Category Breakdown</div>
+            <div style="font-size:12px; color:#909099;">Stat category analysis · Win probability by category</div>
+          </div>
+          <div style="background:rgba(192,132,252,0.08); border:1px solid rgba(192,132,252,0.35); border-radius:2px; padding:12px 16px;">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--accent4); margin-bottom:3px;">03 — Waiver Wire ★</div>
+            <div style="font-size:12px; color:#b8b8c4;">Composite urgency scoring: perf delta · roster trend velocity · schedule strength · injury flag</div>
+          </div>
+          <div style="background:rgba(192,132,252,0.06); border:1px solid rgba(192,132,252,0.2); border-radius:2px; padding:12px 16px;">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--accent4); margin-bottom:3px;">04 — Trade Analyzer</div>
+            <div style="font-size:12px; color:#909099;">AI-powered trade value engine · Accept / reject recommendation</div>
+          </div>
+          <div style="background:rgba(192,132,252,0.06); border:1px solid rgba(192,132,252,0.2); border-radius:2px; padding:12px 16px;">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--accent4); margin-bottom:3px;">05 — Opponent Scouting</div>
+            <div style="font-size:12px; color:#909099;">Weekly matchup breakdown · Category vulnerability analysis</div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <span class="cl"><span class="cm"># waiver_urgency.py</span></span>
+          <span class="cl">&nbsp;</span>
+          <span class="cl"><span class="kw">def</span> <span class="fn">score_urgency</span>(player_df):</span>
+          <span class="cl">  weights = {</span>
+          <span class="cl">    <span class="st">'perf_delta'</span>:    <span class="nu">0.35</span>,  <span class="cm"># 7d vs 30d</span></span>
+          <span class="cl">    <span class="st">'roster_trend'</span>:  <span class="nu">0.30</span>,  <span class="cm"># % rostered velocity</span></span>
+          <span class="cl">    <span class="st">'schedule'</span>:      <span class="nu">0.20</span>,  <span class="cm"># next 7 days</span></span>
+          <span class="cl">    <span class="st">'injury_flag'</span>:   <span class="nu">0.15</span>,  <span class="cm"># IL / day-to-day</span></span>
+          <span class="cl">  }</span>
+          <span class="cl">  <span class="kw">return</span> player_df[weights.keys()]</span>
+          <span class="cl">         .<span class="fn">dot</span>(pd.Series(weights))</span>
+          <span class="cl">&nbsp;</span>
+          <span class="cl"><span class="cm"># → snp-analytics.streamlit.app</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- DASHBOARDS SECTION -->
+<section id="dashboards">
+  <div class="section-label">Power BI Dashboard Suite</div>
+  <p class="section-intro">Built and maintain 12 production Power BI dashboards across 10 enterprise clients — including Hilton, Fanatics, Under Armour, Pepsi, Ally, Convergint, DTNA, MedStar Health, NRA, and Licensed Sports Group (LSG). Each covers customer intelligence, sales operations, marketing attribution, inventory, profitability, and production optimization. These are decision-making systems, not reporting tools.</p>
+
+  <!-- FLAGSHIP DASHBOARD SHOWCASE -->
+  <div class="dash-showcase" style="margin-bottom:2px;">
+    <div class="dash-header">
+      <div class="dash-header-left">
+        <div class="card-type c3" style="margin-bottom:8px;">↗ Flagship · Hilton PromoShop · 11 Tabs · Production Data</div>
+        <div class="dash-title">Hilton Commercial Analytics Platform</div>
+        <div class="dash-sub">Full-stack BI platform covering sales ops, customer health, marketing attribution, inventory, and YoY benchmarking</div>
+      </div>
+      <div class="dash-stats">
+        <div>
+          <div class="dash-stat-val">$9.6M</div>
+          <div class="dash-stat-label">Revenue tracked</div>
+        </div>
+        <div>
+          <div class="dash-stat-val">9K+</div>
+          <div class="dash-stat-label">Properties monitored</div>
+        </div>
+        <div>
+          <div class="dash-stat-val">90</div>
+          <div class="dash-stat-label">Campaigns measured</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-tabs">
+      <div class="dash-tab active" onclick="showTab('sales')">Sales Overview</div>
+      <div class="dash-tab" onclick="showTab('property')">Property Check-In</div>
+      <div class="dash-tab" onclick="showTab('perf')">Performance Metrics</div>
+      <div class="dash-tab" onclick="showTab('brand')">Revenue by Brand</div>
+      <div class="dash-tab" onclick="showTab('yoy')">Year Over Year</div>
+      <div class="dash-tab" onclick="showTab('inventory')">Inventory Analysis</div>
+      <div class="dash-tab" onclick="showTab('marketing')">Marketing Analysis</div>
+      <div class="dash-tab" onclick="showTab('brandtrend')">Brand Trends</div>
+      <div class="dash-tab" onclick="showTab('customer')">Customer Groups</div>
+      <div class="dash-tab" onclick="showTab('movement')">Movement by Item</div>
+      <div class="dash-tab" onclick="showTab('occ')">Occupational</div>
+    </div>
+
+    <div class="dash-content">
+
+      <div class="tab-panel active" id="tab-sales">
+        <p class="tab-desc">Live weekly and daily sales trend lines segmented by channel (Promo, Special Order, Under Armour). Yesterday's performance metrics update daily — orders, revenue, units, new orders, shipped status. Built for the ops team to open every morning.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📊</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Weekly sales trend by channel · Daily MTD view · Yesterday's KPIs</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">3-channel</div><div class="tab-metric-label">Promo / Special Order / UA</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Daily</div><div class="tab-metric-label">Auto-refresh cadence</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">52wk</div><div class="tab-metric-label">Rolling YTD view</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">MTD</div><div class="tab-metric-label">Daily drill-down</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-property">
+        <p class="tab-desc">Daily property health check-in. Tracks 9,089 unique open properties across 4 participation segments: Participating, Won, New, and Non-Participating — all driven by rolling 12-month order + spend thresholds I defined and built. The 60.27% Untapped figure drives our acquisition strategy directly.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">🏨</div>
+          <div class="placeholder-text">SCREENSHOT COMING — 4-segment participation pie · Property penetration by channel · New properties 30-day pipeline</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">9,089</div><div class="tab-metric-label">Total unique open properties</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">1,331</div><div class="tab-metric-label">Participating (12mo)</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">60.27%</div><div class="tab-metric-label">Untapped — acquisition opportunity</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">4</div><div class="tab-metric-label">Participation segments defined</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-perf">
+        <p class="tab-desc">Full performance metrics with date-range filtering. Category breakdown, Inn Code-level unpaid invoice tracking, average order stats. Top SKU and property-level detail available. The Inn Code join was custom-built to connect sales history across all source systems.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📈</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Category table ($9.65M) · Inn Code unpaid values · Revenue by month bar chart</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">$9.65M</div><div class="tab-metric-label">Total revenue tracked</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$389.50</div><div class="tab-metric-label">Avg order value</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">59.5</div><div class="tab-metric-label">Avg orders per day</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">31</div><div class="tab-metric-label">Avg units per order</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-brand">
+        <p class="tab-desc">Treemap and bar chart showing revenue distribution across all Hilton brands — Hampton Inn leading at $2.3M. Channel overview table breaks out UA vs. Promo vs. Special Order at the order, unit, and revenue level. Power Buyers table identifies top-spending customer accounts.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">🗺</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Treemap by brand · Channel overview table · Power Buyers list</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">$2.3M</div><div class="tab-metric-label">Hampton Inn (top brand)</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">24,132</div><div class="tab-metric-label">Total orders</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">739K</div><div class="tab-metric-label">Units sold</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">12+</div><div class="tab-metric-label">Hilton brand segments</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-yoy">
+        <p class="tab-desc">3-year year-over-year comparison with toggle between Revenue, Orders, Units, and Properties. 2026 YTD Revenue $1.48M — up 6.85% vs 2025. Orders up 12.46%, units up 25.6%. The divergence between unit growth and revenue growth tells a product mix story worth digging into.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📅</div>
+          <div class="placeholder-text">SCREENSHOT COMING — 3-year revenue bar chart · YTD KPI cards (+6.85%, +12.46%, +25.6%)</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">$1.48M</div><div class="tab-metric-label">2026 YTD revenue</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">+6.85%</div><div class="tab-metric-label">YoY revenue growth</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">+12.46%</div><div class="tab-metric-label">YoY order growth</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">+25.6%</div><div class="tab-metric-label">YoY unit growth</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-inventory">
+        <p class="tab-desc">Live inventory valuation with 470 active bins, $59.3K cost value, $110K retail value, $51.1K potential profit. SKU-level detail with margin %, on-hand counts, cost vs. sell price. Breakout by item type shows Collared/Golf Shirts as the highest-value inventory category at $20.9K cost / $37.8K retail.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📦</div>
+          <div class="placeholder-text">SCREENSHOT COMING — 470 bins · SKU-level margin table · Promo vs UA cost/retail breakdown</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">470</div><div class="tab-metric-label">Active inventory bins</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$59.3K</div><div class="tab-metric-label">Total cost value</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$110K</div><div class="tab-metric-label">Total retail value</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$51.1K</div><div class="tab-metric-label">Potential profit</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-marketing">
+        <p class="tab-desc">90 campaigns tracked with revenue, order count, and quantity attributed by channel. Housekeeping App leads at $66K. This tab is what turns BI into marketing ROI — every campaign is measurable, and the slicer-driven email export system lets marketing act on the data the same day they see it.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📧</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Campaign performance table · $691K attributed revenue · Channel split pie</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">90</div><div class="tab-metric-label">Campaigns tracked</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$691K</div><div class="tab-metric-label">Attributed campaign revenue</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">1,922</div><div class="tab-metric-label">Campaign orders</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">63.6%</div><div class="tab-metric-label">Promo channel share</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-brandtrend">
+        <p class="tab-desc">Monthly UA revenue trends by Hilton brand (Hampton Inn, Home2 Suites, Homewood) from 2024–2025. Shows seasonal patterns, brand-specific peaks, and diverging growth trajectories across the portfolio. Useful for sales planning and inventory procurement timing.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📉</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Multi-line monthly trend · Brand comparison · Seasonal pattern view</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">3</div><div class="tab-metric-label">Brands on single view</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">2yr</div><div class="tab-metric-label">Trend window</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Monthly</div><div class="tab-metric-label">Granularity</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">MEGA</div><div class="tab-metric-label">Brand group filter</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-customer">
+        <p class="tab-desc">Customer group spend analysis by Hilton brand over 3 years. 3-year spend ranges and order counts per brand, with revenue trend lines per customer group. Useful for identifying which brand's customer base is growing, stagnant, or at risk of churn.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">👥</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Multi-brand spend trend · 3yr comparison · Spend range cards per brand</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">5</div><div class="tab-metric-label">Brand groups tracked</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">3yr</div><div class="tab-metric-label">Longitudinal view</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">$1.24M</div><div class="tab-metric-label">2023 baseline (Hampton top)</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Toggle</div><div class="tab-metric-label">Units / Orders / Properties / Revenue</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-movement">
+        <p class="tab-desc">NetSuite SKU-level movement table showing Q1 and Q2 quantity and sales by brand, category, and vendor. Connects Numen/WMS inventory data with NetSuite SKUs — this is where the cross-system data unification pays off most visibly. Sliceable by category, brand, and vendor.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">📋</div>
+          <div class="placeholder-text">SCREENSHOT COMING — SKU movement table · Q1/Q2 qty + sales · NetSuite ↔ WMS joined</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">SKU</div><div class="tab-metric-label">Granularity level</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Q1/Q2</div><div class="tab-metric-label">Quarterly comparison</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Multi-brand</div><div class="tab-metric-label">Hampton, Hilton, DoubleTree+</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">NetSuite</div><div class="tab-metric-label">Source system join</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-occ">
+        <p class="tab-desc">UA sales by employee occupation code across Hilton properties — tracks which job roles are driving uniform orders over time. Useful for targeted marketing (e.g., housekeeping, front desk) and for sizing seasonal procurement by role category.</p>
+        <div class="dash-screenshot-placeholder">
+          <div class="placeholder-icon">🏷</div>
+          <div class="placeholder-text">SCREENSHOT COMING — Occupation code trend lines · Role-level UA spend · 3yr window</div>
+        </div>
+        <div class="tab-metrics">
+          <div class="tab-metric"><div class="tab-metric-val">18+</div><div class="tab-metric-label">Occupation codes tracked</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">3yr</div><div class="tab-metric-label">Trend window</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">Role</div><div class="tab-metric-label">Targeting granularity</div></div>
+          <div class="tab-metric"><div class="tab-metric-val">UA only</div><div class="tab-metric-label">Channel filter</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 10 CLIENTS -->
+  <div class="card span3 c3" style="margin-bottom:2px; padding:40px;">
+    <div class="card-type c3">Scale · G&G Outfitters</div>
+    <div class="card-title lg" style="margin-bottom:12px;">This Dashboard Architecture, Built for 10 Enterprise Clients</div>
+    <p style="color:#909099; font-size:14px; line-height:1.7; margin-bottom:28px; max-width:720px;">
+      The platform shown above isn't a one-off build. I've deployed versions of this across 10 enterprise clients spanning hospitality, sports, retail, defense, financial services, and manufacturing — each with their own data stack, business context, and stakeholder needs. That means 10x data modeling, 10x cross-functional relationship, 10x customization on top of a shared architecture I designed and own.
+    </p>
+    <div class="client-grid">
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Hilton</div><div class="client-sub">Hospitality · PromoShop flagship</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Fanatics</div><div class="client-sub">Sports retail · Licensed merch</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Under Armour</div><div class="client-sub">Performance apparel · Uniform program</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Pepsi</div><div class="client-sub">CPG · Branded merch operations</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Ally Financial</div><div class="client-sub">Financial services · Corp merch</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">Convergint</div><div class="client-sub">Security tech · Field ops uniforms</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">DTNA</div><div class="client-sub">Daimler Trucks · Fleet apparel</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">MedStar Health</div><div class="client-sub">Healthcare · Staff uniforms</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">NRA</div><div class="client-sub">Association · Member merch</div></div>
+      <div class="client-cell"><div class="client-dot"></div><div class="client-name">LSG</div><div class="client-sub">Licensed Sports Group · Fanwear</div></div>
+    </div>
+  </div>
+
+  <!-- OTHER 2 DASHBOARDS -->
+  <div class="grid-2">
+
+    <div class="card c2">
+      <div class="card-type c2">Dashboard #11 · G&G Outfitters</div>
+      <div class="card-title">Profitability Dashboard</div>
+      <p class="card-desc">Tracks gross margin, cost of goods, and net profitability across channels, brands, and time periods. Connects invoice data from NetSuite with cost data from the WMS to surface true margin at the product and customer level — not just top-line revenue.</p>
+      <div class="quote c2">
+        <p>"Most sales dashboards show revenue. This one shows what you actually kept. It changed how we thought about which channels and brands were actually worth growing."</p>
+      </div>
+      <div class="stack">
+        <span class="pill">Power BI</span>
+        <span class="pill">DAX margin measures</span>
+        <span class="pill">NetSuite</span>
+        <span class="pill">WMS cost data</span>
+        <span class="pill">Channel-level P&L</span>
+      </div>
+      <div class="outcomes out2">
+        <div><div class="out-num c2">True</div><div class="out-label">Margin visibility (not just revenue)</div></div>
+        <div><div class="out-num c2">Brand</div><div class="out-label">+ channel + product level drill-down</div></div>
+      </div>
+    </div>
+
+    <div class="card c4">
+      <div class="card-type c4">Dashboard #12 · G&G Outfitters</div>
+      <div class="card-title">Sales Goal Tracker — All Reps</div>
+      <p class="card-desc">Real-time sales goal progress for every rep on the team. Individual and aggregate views of quota attainment, pipeline velocity, and weekly pacing. Designed for the sales manager to run Monday morning reviews without pulling a single report manually.</p>
+      <div class="quote c4">
+        <p>"Before this, goal tracking was a spreadsheet someone updated manually on Fridays. Now it's live, public, and accountable — it changed team behavior immediately."</p>
+      </div>
+      <div class="stack">
+        <span class="pill">Power BI</span>
+        <span class="pill">Rep-level segmentation</span>
+        <span class="pill">Goal attainment %</span>
+        <span class="pill">Weekly pacing logic</span>
+        <span class="pill">Live refresh</span>
+      </div>
+      <div class="outcomes out2">
+        <div><div class="out-num c4">Live</div><div class="out-label">Goal vs. actual, every rep</div></div>
+        <div><div class="out-num c4">Monday</div><div class="out-label">Weekly review ready — no manual prep</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ENGINEERING SECTION -->
+<section id="engineering">
+  <div class="section-label">Data Engineering & Systems</div>
+  <p class="section-intro">The dashboards above are only possible because of the infrastructure underneath them. Cross-system unification, automated pipelines, and an optimizer that turns thousands of chaotic production records into an ordered queue.</p>
+
+  <!-- CROSS SYSTEM + PRODUCTION OPTIMIZER -->
+  <div class="grid-2" style="margin-bottom:2px;">
+
+    <div class="card c3">
+      <div class="card-type c3">Data Engineering · G&G Outfitters</div>
+      <div class="card-title">Cross-System Data Unification</div>
+      <p class="card-desc">G&G's data lived across four disconnected systems. Built bridge tables (BridgeEmailInn, DimInn) to unify them into a single property-level data model keyed by Inn Code. Diagnosed and resolved persistent Power BI gateway failures — timeout errors, broken connectors, refresh architecture issues — that were blocking reliable reporting across the org.</p>
+      <div class="arch-viz" style="margin-bottom:20px;">
+        <div class="arch-label">SOURCE SYSTEMS → BRIDGE LAYER → UNIFIED BI</div>
+        <div class="arch-row">
+          <div class="arch-box src">NetSuite ERP</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box bridge">BridgeEmailInn</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box dest">Power BI</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-box src">Shopify</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box bridge">BridgeEmailInn</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-box src">MySQL / WMS</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box dim">DimInn</div>
+          <div class="arch-arrow">→</div>
+          <div class="arch-box dest">Unified Model</div>
+        </div>
+        <div class="arch-label">JOIN KEY: Inn Code (property-level identifier)</div>
+      </div>
+      <div class="stack">
+        <span class="pill">NetSuite</span><span class="pill">Shopify</span><span class="pill">MySQL</span>
+        <span class="pill">Power BI Gateway</span><span class="pill">Dimensional modeling</span>
+      </div>
+      <div class="outcomes out3">
+        <div><div class="out-num c3">4+</div><div class="out-label">Systems unified</div></div>
+        <div><div class="out-num c3">0</div><div class="out-label">Manual refresh steps</div></div>
+        <div><div class="out-num c3">1</div><div class="out-label">Source of truth</div></div>
+      </div>
+    </div>
+
+    <div class="card c2">
+      <div class="card-type c2">Production Optimization · G&G Outfitters</div>
+      <div class="card-title">Production Queue Optimizer</div>
+      <p class="card-desc">
+        The decoration operation at G&G processes thousands of inventory requisitions, embroideries, and screen prints daily — all coming in as unstructured, unordered requests. Built a Power BI tracker and optimizer that ingests the full queue, surfaces priority order, flags bottlenecks, and tracks throughput in real time.
+      </p>
+      <div class="quote c2">
+        <p>"Before this, production scheduling was someone's gut call. Now the queue is visible, prioritized, and measurable. Throughput went up, rush order surprises went down."</p>
+      </div>
+
+      <div class="optimizer-flow" style="margin-bottom:20px;">
+        <div class="flow-step">
+          <div class="flow-step-num">01</div>
+          <div class="flow-step-title">Requisitions In</div>
+          <div class="flow-step-desc">Thousands of raw orders from all channels</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">02</div>
+          <div class="flow-step-title">Decoration Type</div>
+          <div class="flow-step-desc">Embroidery · Screen print · On-demand</div>
+        </div>
+        <div class="flow-step highlight">
+          <div class="flow-step-num">03</div>
+          <div class="flow-step-title">Optimizer</div>
+          <div class="flow-step-desc">Priority scoring · Bottleneck detection</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">04</div>
+          <div class="flow-step-title">Live Queue</div>
+          <div class="flow-step-desc">Ordered, tracked, real-time status</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">05</div>
+          <div class="flow-step-title">Throughput</div>
+          <div class="flow-step-desc">Daily output · Trend · Capacity flag</div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <span class="pill">Power BI</span><span class="pill">DAX</span>
+        <span class="pill">Production queue logic</span><span class="pill">Embroidery + screen print</span><span class="pill">Throughput tracking</span>
+      </div>
+      <div class="outcomes out2">
+        <div><div class="out-num c2">1000s</div><div class="out-label">Requisitions processed per run</div></div>
+        <div><div class="out-num c2">Real-time</div><div class="out-label">Queue status + bottleneck flags</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUPPORTING ENGINEERING -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-type">Pipeline · G&G Outfitters</div>
+      <div class="card-title">Inventory Valuation Pipeline</div>
+      <p class="card-desc">Reconstructed 12 months of end-of-month inventory counts using a receipts/shipped formula working backwards from current on-hand. Dynamic header detection handled inconsistently formatted source tabs across 30+ SKU categories.</p>
+      <div class="stack"><span class="pill">Python</span><span class="pill">pandas</span><span class="pill">Dynamic parsing</span></div>
+      <div class="outcomes out2">
+        <div><div class="out-num">12mo</div><div class="out-label">Reconstructed window</div></div>
+        <div><div class="out-num">30+</div><div class="out-label">SKU categories</div></div>
+      </div>
+    </div>
+
+    <div class="card c2">
+      <div class="card-type c2">Automation · G&G Outfitters</div>
+      <div class="card-title">Warehouse & Purchasing Automation</div>
+      <p class="card-desc">Built Excel VBA macros automating held order reporting, PO allocation, and inbound receiving summaries. Eliminated hours of manual processing weekly and reduced allocation errors across fulfillment workflows.</p>
+      <div class="stack"><span class="pill">Excel VBA</span><span class="pill">PO allocation</span><span class="pill">Receiving automation</span></div>
+      <div class="badge win" style="margin-top:8px;">✓ Hours Saved Weekly</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EXPERIMENTS -->
+<section id="experiments">
+  <div class="section-label">Experiment Design & A/B Testing</div>
+  <p class="section-intro">Three completed experiments, one in design. Each follows the same framework: defined hypothesis, control vs. variant, pre-selected primary metric, measured outcome.</p>
+
+  <div class="exp-card">
+    <div>
+      <div class="card-type">Shopify Checkout · G&G Outfitters</div>
+      <div class="card-title">Flat-Rate vs. Calculated Shipping</div>
+      <p class="card-desc">Tested flat-rate vs. Shopify real-time calculated rates on conversion, AOV, and shipping margin. Hypothesis was calculated rates would be more margin-safe. Geography proved to be the decisive variable.</p>
+      <div class="quote"><p>"Flat-rate won on conversion. The bigger finding: our East Coast customer concentration meant flat-rate was quietly netting more margin than projected. Fulfillment costs were far cheaper than cross-country rates implied."</p></div>
+      <div class="badge win">✓ Winner: Flat Rate</div>
+      <div class="exp-stat"><span>Higher conversion</span><span>Margin above projected</span><span>East Coast = key insight</span></div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px;letter-spacing:0.1em;">RELATIVE PERFORMANCE</div>
+      <div class="exp-row"><span class="exp-label">Calc.</span><div class="exp-bar-outer"><div class="exp-bar-inner ctrl" style="width:51%"><span class="exp-val">Lower conversion</span></div></div></div>
+      <div class="exp-row"><span class="exp-label">Flat Rate</span><div class="exp-bar-outer"><div class="exp-bar-inner var" style="width:80%"><span class="exp-val">Winner ↑</span></div></div></div>
+      <div style="margin:10px 0 4px;font-family:var(--mono);font-size:10px;color:var(--muted);">SHIPPING MARGIN</div>
+      <div class="exp-row"><span class="exp-label">Projected</span><div class="exp-bar-outer"><div class="exp-bar-inner ctrl" style="width:54%"><span class="exp-val">Expected</span></div></div></div>
+      <div class="exp-row"><span class="exp-label">Actual</span><div class="exp-bar-outer"><div class="exp-bar-inner var" style="width:77%"><span class="exp-val">Above target ↑</span></div></div></div>
+      <div class="exp-meta">
+        <div>Platform: <span>Shopify</span></div>
+        <div>Metrics: <span>Conversion, AOV, shipping margin</span></div>
+        <div>Key insight: <span>Customer geography drives margin</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div>
+      <div class="card-type">Sales Outreach · G&G Outfitters</div>
+      <div class="card-title">Prospecting Email A/B Test</div>
+      <p class="card-desc">Two cold outreach emails to never-ordered Hilton properties. Version A: informational intro. Version B: curated product recommendation + onboarding offer with CTA. Measured over 6 weeks.</p>
+      <div class="quote"><p>"Offer-driven version outperformed on every metric. Weekly sales increased 20%+ over 6 weeks, driven by new property acquisition from the test cohort."</p></div>
+      <div class="badge win">✓ Winner: Offer-Driven CTA</div>
+      <div class="exp-stat"><span>+20%+ weekly sales</span><span>6-week window</span><span>New property acquisition</span></div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px;letter-spacing:0.1em;">WEEKLY SALES VS. BASELINE</div>
+      <div class="exp-row"><span class="exp-label">Standard</span><div class="exp-bar-outer"><div class="exp-bar-inner ctrl" style="width:54%"><span class="exp-val">Baseline</span></div></div></div>
+      <div class="exp-row"><span class="exp-label">Offer CTA</span><div class="exp-bar-outer"><div class="exp-bar-inner var" style="width:76%"><span class="exp-val">+20%+ ↑</span></div></div></div>
+      <div class="exp-meta">
+        <div>Audience: <span>Never-ordered Hilton properties</span></div>
+        <div>Duration: <span>6 weeks</span></div>
+        <div>Primary: <span>Weekly sales volume</span></div>
+        <div>Secondary: <span>Reply rate, first-order conversion</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div>
+      <div class="card-type c2">Product Mix · Power BI · G&G Outfitters</div>
+      <div class="card-title">Polo Cannibalization — Quasi-Experiment</div>
+      <p class="card-desc">Analyzed mix shift between premium UA polos and lower-cost promo alternatives using order history as a quasi-experimental cohort. Built DAX measures tracking unit changes by brand tier over time.</p>
+      <div class="quote c2"><p>"Cannibalization was real for some brands, not others. Price gap was the deciding factor. That finding directly shaped which SKUs we ran promotions on — protecting UA margin where it mattered."</p></div>
+      <div class="badge insight">◈ Nuanced: Brand + Price Dependent</div>
+      <div class="exp-stat" style="color:var(--accent2)"><span>Partial cannibalization confirmed</span><span>Price threshold identified</span></div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px;letter-spacing:0.1em;">POLO MIX SHIFT</div>
+      <div class="exp-row"><span class="exp-label">UA Premium</span><div class="exp-bar-outer"><div class="exp-bar-inner ctrl" style="width:57%"><span class="exp-val">Stable (some brands)</span></div></div></div>
+      <div class="exp-row"><span class="exp-label">Promo</span><div class="exp-bar-outer"><div class="exp-bar-inner neutral" style="width:72%"><span class="exp-val">Growing ↑</span></div></div></div>
+      <div class="exp-meta">
+        <div>Tool: <span>Power BI + DAX</span></div>
+        <div>Method: <span>Cohort quasi-experiment</span></div>
+        <div>Key variable: <span>Price delta between tiers</span></div>
+        <div>Finding: <span>Brand-specific, not universal</span></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<hr class="full-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages & Querying</div>
+      <div class="skill-item"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">DAX (Power BI)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">pandas / numpy</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Excel VBA</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">BI & Visualization</div>
+      <div class="skill-item"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar c3" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Streamlit</span><div class="skill-bar-wrap"><div class="skill-bar c3" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Data modeling</span><div class="skill-bar-wrap"><div class="skill-bar c3" style="width:86%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Google Sheets / GCP</span><div class="skill-bar-wrap"><div class="skill-bar c3" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Tableau</span><div class="skill-bar-wrap"><div class="skill-bar c3" style="width:74%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Analytics & Engineering</div>
+      <div class="skill-item"><span class="skill-name">A/B test design</span><div class="skill-bar-wrap"><div class="skill-bar c2" style="width:86%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Customer segmentation</span><div class="skill-bar-wrap"><div class="skill-bar c2" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Pipeline engineering</span><div class="skill-bar-wrap"><div class="skill-bar c2" style="width:84%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Systems integration</span><div class="skill-bar-wrap"><div class="skill-bar c2" style="width:82%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">LLM / AI integration</span><div class="skill-bar-wrap"><div class="skill-bar c2" style="width:91%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-title">Let's build<br><span style="color:var(--accent)">together.</span></div>
+  <p class="contact-sub">Open to Data Scientist, BI, and Analytics roles. Let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:spencerjrussell12@gmail.com" class="contact-link">✉ spencerjrussell12@gmail.com</a>
+    <a href="https://snp-analytics.streamlit.app" target="_blank" class="contact-link">↗ snp-analytics.streamlit.app</a>
+    <a href="#" class="contact-link">◈ GitHub</a>
+    <a href="#" class="contact-link">in LinkedIn</a>
+  </div>
+</div>
+
+<footer>
+  <span>Spencer Russell · Data Scientist Portfolio</span>
+  <span>spencerjrussell12@gmail.com</span>
+</footer>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.querySelectorAll('.skill-bar').forEach(b => b.style.animationPlayState = 'running');
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.skill-group').forEach(el => {
+    el.querySelectorAll('.skill-bar').forEach(b => b.style.animationPlayState = 'paused');
+    skillObs.observe(el);
+  });
+
+  const expObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.exp-bar-inner').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => bar.style.width = w, 150);
+        });
+      }
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.exp-card').forEach(el => expObs.observe(el));
+</script>
+</body>
+</html>
